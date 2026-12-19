@@ -9,9 +9,11 @@ venv/
 data/raw/*
 data/processed/*
 checkpoints/*
-results/logs/*
-results/figures/*
-runs/
+results/smoke/
+results/pilot*
+results/tune*
+results/*.log
+/runs/
 tensorboard/
 !**/.gitkeep
 # assignment/handout files

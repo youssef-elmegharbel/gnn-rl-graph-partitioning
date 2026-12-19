@@ -1,20 +1,40 @@
-# Placeholder config; fill in once the approach is designed.
-seed: 0
+# Crunch configuration (one-night deadline). Values below are what the reported runs use.
+reward_scale: 1.0
+k: 4                      # number of parts
+eps: 0.05                 # capacity slack of the constrained mode: cap = max(ceil(n/k), floor((1+eps)n/k))
 data:
-  dataset: null        # TODO
-  root: data/raw
+  train_per_family: 300
+  val_per_family: 30
+  test_per_family: 50
+  n_range: [50, 100]
+  robust_sizes: [200, 500]
+  seeds: {train: 1000, val: 2000, test_id: 3000, test_200: 4000, test_500: 5000}
   processed: data/processed
 model:
-  type: null           # TODO (GNN encoder)
-  hidden_dim: 64
-  num_layers: 3
-env:
-  num_parts: 2
-  objectives: [cut, balance]   # TODO confirm against assignment
-train:
-  algo: null           # TODO (e.g. PPO via Stable-Baselines3)
-  total_timesteps: 100000
-  checkpoint_dir: checkpoints
-  log_dir: results/logs
-eval:
-  seeds: [0, 1, 2, 3, 4]
+  hidden: 64
+  layers: 2
+ppo:
+  total_steps: 150000
+  envs_per_iter: 16
+  epochs: 4
+  minibatch: 256
+  lr: 0.0003
+  skip_lr: 0.02          # learning rate of the 2 skip-connection scalars (they start at O(1-6))
+  gamma: 1.0
+  gae_lambda: 0.95
+  clip: 0.2
+  vf_coef: 0.5
+  ent_coef: 0.01
+  max_grad_norm: 0.5
+  eval_every: 10          # iterations between validation evaluations (best-val checkpoint is kept)
+sup:
+  steps: 3000
+  batch: 16
+  lr: 0.001
+  balance_weight: 2.0
+seeds: [0, 1, 2, 3, 4]
+sensitivity:
+  betas: [0.0, 1.0, 5.0]
+  eps: 0.5
+  seeds: [0, 1, 2]
+  total_steps: 100000
