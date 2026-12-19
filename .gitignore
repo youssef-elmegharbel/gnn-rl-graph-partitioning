@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+# data and artifacts
+data/raw/*
+data/processed/*
+checkpoints/*
+results/logs/*
+results/figures/*
+runs/
+tensorboard/
+!**/.gitkeep
+# assignment/handout files
+*.docx
+.env
+.claude/settings.local.json
