@@ -33,3 +33,6 @@ GEMINI.md
 .superpowers/
 *AI_NOTES*
 ai_notes/
+results/logs/
+results/run_all.log
+results/baselines.log
