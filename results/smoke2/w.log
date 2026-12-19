@@ -1,0 +1,4 @@
+gnn_ppo_weighted_b1_s96 untrained prior {'iter': 0, 'env_steps': 0, 'val_cut': 0.3434767164645383, 'val_imb': 0.3230411090870632, 'val_viol': 0.9888888888888889, 'time_s': 0.0}
+gnn_ppo_weighted_b1_s96 {'iter': 1, 'env_steps': 2512, 'train_return': -1.7644, 'val_cut': 0.35, 'val_imb': 0.4042, 'val_viol': 1.0, 'policy_loss': -0.0026, 'value_loss': 0.5087, 'entropy': 0.991, 'time_s': 11.0353}
+gnn_ppo_weighted_b1_s96 {'iter': 3, 'env_steps': 6600, 'train_return': -1.8202, 'val_cut': 0.3481, 'val_imb': 0.2653, 'val_viol': 0.9667, 'policy_loss': -0.0002, 'value_loss': 0.5692, 'entropy': 1.0817, 'time_s': 20.9433}
+DONE gnn_ppo_weighted_b1_s96 train_time=21s

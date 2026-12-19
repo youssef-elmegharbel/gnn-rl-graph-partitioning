@@ -31,8 +31,22 @@ def gae(buf, gamma, lam):
     return adv, ret
 
 
+def group_advantage(buf, group):
+    """POMO/GRPO-style baseline: consecutive blocks of `group` envs are copies of one graph; the advantage of
+    a step is its undiscounted return-to-go minus the mean return-to-go of the copies at the same step."""
+    r, act = buf["rew"], buf["active"]
+    T, B = r.shape
+    rtg = torch.flip(torch.cumsum(torch.flip(r, [0]), 0), [0])
+    g = rtg.view(T, B // group, group)
+    adv = (g - g.mean(-1, keepdim=True)).view(T, B) * act.float()
+    return adv, rtg
+
+
 def ppo_update(model, opt, b, buf, k, eps, cfg, rng):
-    adv, ret = gae(buf, cfg["gamma"], cfg["gae_lambda"])
+    if cfg.get("group", 1) > 1:
+        adv, ret = group_advantage(buf, cfg["group"])
+    else:
+        adv, ret = gae(buf, cfg["gamma"], cfg["gae_lambda"])
     act = buf["active"]
     ti, ei = act.nonzero(as_tuple=True)  # sample (t, env)
     S = len(ti)

@@ -37,13 +37,13 @@ class MLPEncoder(nn.Module):
 class ActorCritic(nn.Module):
     """encoder: 'gnn' | 'mlp'. use_ctx=False removes the per-part context from the policy head."""
 
-    def __init__(self, k, encoder="gnn", hidden=64, layers=2, use_ctx=True, skip_init=(6.0, -3.0)):
+    def __init__(self, k, encoder="gnn", hidden=64, layers=2, use_ctx=True, skip_init=(6.0, -3.0), interact=False):
         super().__init__()
-        self.k, self.use_ctx = k, use_ctx
+        self.k, self.use_ctx, self.interact = k, use_ctx, interact
         fin = obs_dim(STATIC_DIM, k)
         self.enc = (SAGEEncoder if encoder == "gnn" else MLPEncoder)(fin, hidden, layers)
         if use_ctx:
-            self.head = nn.Sequential(nn.Linear(2 * hidden + 3, hidden), nn.ReLU(), nn.Linear(hidden, 1))
+            self.head = nn.Sequential(nn.Linear((3 if interact else 2) * hidden + 3, hidden), nn.ReLU(), nn.Linear(hidden, 1))
             # linear skip over [neighbour affinity, relative load]; initialised to a greedy-like prior
             self.skip = nn.Parameter(torch.tensor([skip_init[0], skip_init[1]]))
         else:
@@ -62,7 +62,9 @@ class ActorCritic(nn.Module):
             nbc = nb[ar, cur] / b.deg[ar, cur].clamp(min=1).unsqueeze(-1)
             ctx = torch.cat([pm, (loads / cap.unsqueeze(1)).unsqueeze(-1), nbc.unsqueeze(-1),
                              (cnt > 0).float().unsqueeze(-1)], -1)
-            logits = self.head(torch.cat([hc.unsqueeze(1).expand(-1, k, -1), ctx], -1)).squeeze(-1)
+            hce = hc.unsqueeze(1).expand(-1, k, -1)
+            parts = [hce, ctx] + ([hce * pm] if self.interact else [])
+            logits = self.head(torch.cat(parts, -1)).squeeze(-1)
             logits = logits + self.skip[0] * nbc + self.skip[1] * (loads / cap.unsqueeze(1))
         else:
             logits = self.head(hc)

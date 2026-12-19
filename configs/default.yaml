@@ -13,17 +13,19 @@ data:
 model:
   hidden: 64
   layers: 2
+  interact: true          # head also sees the elementwise product of node embedding and part-mean embedding
 ppo:
-  total_steps: 150000
-  envs_per_iter: 16
+  total_steps: 300000
+  envs_per_iter: 32       # 8 graphs x group of 4 sampled episodes per graph
+  group: 4                # group-relative (POMO/GRPO-style) advantage baseline; critic is not used for the advantage
   epochs: 4
-  minibatch: 256
+  minibatch: 512
   lr: 0.0003
-  skip_lr: 0.02          # learning rate of the 2 skip-connection scalars (they start at O(1-6))
+  skip_lr: 0.05          # learning rate of the 2 skip-connection scalars (they start at O(1-6))
   gamma: 1.0
   gae_lambda: 0.95
   clip: 0.2
-  vf_coef: 0.5
+  vf_coef: 0.0            # critic head is kept but unused (group baseline replaces GAE)
   ent_coef: 0.01
   max_grad_norm: 0.5
   eval_every: 10          # iterations between validation evaluations (best-val checkpoint is kept)

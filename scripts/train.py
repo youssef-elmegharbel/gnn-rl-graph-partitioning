@@ -129,7 +129,8 @@ def main():
     else:
         enc = "mlp" if a.method == "mlp_ppo" else "gnn"
         model = ActorCritic(k, enc, cfg["model"]["hidden"], cfg["model"]["layers"],
-                            use_ctx=(a.method != "gnn_ppo_noctx")).to(dev)
+                            use_ctx=(a.method != "gnn_ppo_noctx"),
+                            interact=bool(cfg["model"].get("interact", False))).to(dev)
         skip = [p_ for n_, p_ in model.named_parameters() if n_ == "skip"]
         rest = [p_ for n_, p_ in model.named_parameters() if n_ != "skip"]
         groups = [dict(params=rest, lr=pc["lr"])] + ([dict(params=skip, lr=pc["skip_lr"])] if skip else [])
@@ -141,7 +142,8 @@ def main():
                         val_viol=float(np.mean([r["violation"] for r in rows0])), time_s=0.0))
         print(tag, "untrained prior", log[-1], flush=True)
         while steps < total and (time.perf_counter() - t0) / 60 < a.max_minutes:
-            idx = rng.integers(0, len(train), pc["envs_per_iter"])
+            grp = pc.get("group", 1)
+            idx = np.repeat(rng.integers(0, len(train), pc["envs_per_iter"] // grp), grp)
             b, buf = collect(model, [train[i] for i in idx], k, eps, beta)
             steps += int(b.n.sum())
             ep_ret = buf["rew"].sum(0).mean().item()

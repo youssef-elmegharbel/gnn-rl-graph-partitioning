@@ -1,0 +1,7 @@
+gnn_ppo_constrained_s0 untrained prior {'iter': 0, 'env_steps': 0, 'val_cut': 0.41888733275212026, 'val_imb': 0.021251259497030214, 'val_viol': 0.0, 'time_s': 0.0}
+gnn_ppo_constrained_s0 {'iter': 1, 'env_steps': 2060, 'train_return': -0.6066, 'val_cut': 0.4181, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': -0.0011, 'value_loss': 0.1495, 'entropy': 0.992, 'time_s': 5.3274}
+gnn_ppo_constrained_s0 {'iter': 10, 'env_steps': 23224, 'train_return': -0.5074, 'val_cut': 0.4542, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': 0.0051, 'value_loss': 0.1319, 'entropy': 0.6967, 'time_s': 43.3185}
+gnn_ppo_constrained_s0 {'iter': 20, 'env_steps': 46696, 'train_return': -0.4857, 'val_cut': 0.4527, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': -0.0023, 'value_loss': 0.0956, 'entropy': 0.6031, 'time_s': 84.3494}
+gnn_ppo_constrained_s0 {'iter': 30, 'env_steps': 70676, 'train_return': -0.47, 'val_cut': 0.396, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': -0.0021, 'value_loss': 0.106, 'entropy': 0.4848, 'time_s': 127.7724}
+gnn_ppo_constrained_s0 {'iter': 40, 'env_steps': 94864, 'train_return': -0.4791, 'val_cut': 0.3809, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': -0.003, 'value_loss': 0.1344, 'entropy': 0.4391, 'time_s': 171.2347}
+gnn_ppo_constrained_s0 {'iter': 50, 'env_steps': 118224, 'train_return': -0.4813, 'val_cut': 0.3711, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': 0.0177, 'value_loss': 0.1417, 'entropy': 0.4306, 'time_s': 213.442}

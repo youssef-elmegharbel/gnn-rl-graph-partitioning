@@ -1,0 +1,12 @@
+Method,SBM,BA,RGG
+Random balanced,0.760 ± 0.004,0.761 ± 0.002,0.762 ± 0.005
+Greedy (LDG),0.534,0.588,0.289
+BFS fill,0.653,0.711,0.384
+Spectral (raw),0.310 ± 0.002,0.423 ± 0.002,0.131 ± 0.003
+Spectral + repair,0.316 ± 0.004,0.434 ± 0.002,0.196 ± 0.004
+KL bisection (METIS stand-in),0.318 ± 0.003,0.433 ± 0.002,0.195 ± 0.002
+"GNN, no RL (raw)",0.325,0.450,0.166
+"GNN, no RL + repair",0.324,0.450,0.212
+"MLP + PPO (RL, no GNN)",0.448,0.563,0.261
+GNN + PPO (proposed),0.461,0.520,0.260
+"GNN + PPO, no part context (ablation)",0.617,0.706,0.380

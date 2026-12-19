@@ -1,0 +1,19 @@
+{
+ "tag": "gnn_ppo_noctx_constrained_s97",
+ "method": "gnn_ppo_noctx",
+ "seed": 97,
+ "mode": "constrained",
+ "beta": 0.0,
+ "eps": 0.05,
+ "device": "cpu",
+ "params": 22341,
+ "env_steps": 7200,
+ "train_time_s": 23.657339900000807,
+ "time_per_graph_b1": {
+  "gnn_ppo_noctx/id": 0.048382159999982834,
+  "gnn_ppo_noctx/n200": 0.19805318000007902,
+  "gnn_ppo_noctx/n500": 1.3731570399999327
+ },
+ "best_val_score": 0.5695252305148925,
+ "torch": "2.11.0+cu128"
+}
