@@ -1,4 +1,0 @@
-gnn_ppo_noctx_constrained_s97 untrained prior {'iter': 0, 'env_steps': 0, 'val_cut': 0.5549130025321536, 'val_imb': 0.021251259497030214, 'val_viol': 0.0, 'time_s': 0.0}
-gnn_ppo_noctx_constrained_s97 {'iter': 1, 'env_steps': 2568, 'train_return': -0.7529, 'val_cut': 0.5695, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': 0.0462, 'value_loss': 0.1269, 'entropy': 1.2491, 'time_s': 10.4987}
-gnn_ppo_noctx_constrained_s97 {'iter': 3, 'env_steps': 7200, 'train_return': -0.7429, 'val_cut': 0.5743, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': -0.0068, 'value_loss': 0.1263, 'entropy': 1.1593, 'time_s': 23.6556}
-DONE gnn_ppo_noctx_constrained_s97 train_time=24s

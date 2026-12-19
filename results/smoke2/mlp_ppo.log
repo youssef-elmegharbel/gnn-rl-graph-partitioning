@@ -1,4 +1,0 @@
-mlp_ppo_constrained_s97 untrained prior {'iter': 0, 'env_steps': 0, 'val_cut': 0.4195915703024741, 'val_imb': 0.021251259497030214, 'val_viol': 0.0, 'time_s': 0.0}
-mlp_ppo_constrained_s97 {'iter': 1, 'env_steps': 2568, 'train_return': -0.5934, 'val_cut': 0.4219, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': 0.0093, 'value_loss': 0.09, 'entropy': 0.9829, 'time_s': 5.3666}
-mlp_ppo_constrained_s97 {'iter': 3, 'env_steps': 7200, 'train_return': -0.5545, 'val_cut': 0.4254, 'val_imb': 0.0213, 'val_viol': 0.0, 'policy_loss': -0.0014, 'value_loss': 0.0872, 'entropy': 0.8672, 'time_s': 12.2562}
-DONE mlp_ppo_constrained_s97 train_time=12s

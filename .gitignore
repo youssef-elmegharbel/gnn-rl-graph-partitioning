@@ -9,7 +9,7 @@ venv/
 data/raw/*
 data/processed/*
 checkpoints/*
-results/smoke/
+results/smoke*
 results/pilot*
 results/tune*
 results/*.log
