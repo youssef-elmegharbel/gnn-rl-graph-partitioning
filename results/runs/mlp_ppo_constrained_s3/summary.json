@@ -1,0 +1,19 @@
+{
+ "tag": "mlp_ppo_constrained_s3",
+ "method": "mlp_ppo",
+ "seed": 3,
+ "mode": "constrained",
+ "beta": 0.0,
+ "eps": 0.05,
+ "device": "cpu",
+ "params": 26500,
+ "env_steps": 301668,
+ "train_time_s": 274.3392589999994,
+ "time_per_graph_b1": {
+  "mlp_ppo/id": 0.040178480000031415,
+  "mlp_ppo/n200": 0.17239196999998968,
+  "mlp_ppo/n500": 0.4166029600000002
+ },
+ "best_val_score": 0.34260967479821525,
+ "torch": "2.11.0+cu128"
+}

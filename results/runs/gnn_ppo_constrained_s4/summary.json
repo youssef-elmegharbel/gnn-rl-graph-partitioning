@@ -1,0 +1,19 @@
+{
+ "tag": "gnn_ppo_constrained_s4",
+ "method": "gnn_ppo",
+ "seed": 4,
+ "mode": "constrained",
+ "beta": 0.0,
+ "eps": 0.05,
+ "device": "cpu",
+ "params": 34692,
+ "env_steps": 300468,
+ "train_time_s": 434.85491470000034,
+ "time_per_graph_b1": {
+  "gnn_ppo/id": 0.046790770000006886,
+  "gnn_ppo/n200": 0.18534385000002657,
+  "gnn_ppo/n500": 0.9454083400000854
+ },
+ "best_val_score": 0.34724536905167686,
+ "torch": "2.11.0+cu128"
+}

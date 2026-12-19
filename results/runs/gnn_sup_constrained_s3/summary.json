@@ -1,0 +1,22 @@
+{
+ "tag": "gnn_sup_constrained_s3",
+ "method": "gnn_sup",
+ "seed": 3,
+ "mode": "constrained",
+ "beta": 0.0,
+ "eps": 0.05,
+ "device": "cpu",
+ "params": 17284,
+ "env_steps": 0,
+ "train_time_s": 21.209313100000145,
+ "time_per_graph_b1": {
+  "gnn_sup/id": 0.0002938299999186711,
+  "gnn_sup_repair/id": 0.0005623300000479504,
+  "gnn_sup/n200": 0.0004770399999870278,
+  "gnn_sup_repair/n200": 0.0015170200000284239,
+  "gnn_sup/n500": 0.0016999500000565604,
+  "gnn_sup_repair/n500": 0.0037997500000528815
+ },
+ "best_val_score": Infinity,
+ "torch": "2.11.0+cu128"
+}

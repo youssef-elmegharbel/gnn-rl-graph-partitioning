@@ -1,0 +1,7 @@
+A,B,mean cut A,mean cut B,A better on # graphs,of,Wilcoxon p (no correction)
+GNN + PPO (proposed),"MLP + PPO (RL, no GNN)",0.354,0.354,67,150,0.88
+GNN + PPO (proposed),"GNN + PPO, no part context (ablation)",0.354,0.498,150,150,2.3e-26
+GNN + PPO (proposed),Greedy (LDG),0.354,0.470,143,150,9.3e-26
+GNN + PPO (proposed),"GNN, no RL + repair",0.354,0.326,16,150,9.4e-19
+GNN + PPO (proposed),KL bisection (METIS stand-in),0.354,0.315,8,150,8.7e-25
+"MLP + PPO (RL, no GNN)",Greedy (LDG),0.354,0.470,145,150,6.3e-26

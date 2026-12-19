@@ -1,0 +1,19 @@
+{
+ "tag": "gnn_ppo_weighted_b5_s2",
+ "method": "gnn_ppo",
+ "seed": 2,
+ "mode": "weighted",
+ "beta": 5.0,
+ "eps": 0.5,
+ "device": "cpu",
+ "params": 34692,
+ "env_steps": 100624,
+ "train_time_s": 113.06942789999994,
+ "time_per_graph_b1": {
+  "gnn_ppo/id": 0.03402786999995442,
+  "gnn_ppo/n200": 0.13680408000000172,
+  "gnn_ppo/n500": 0.4763616700000057
+ },
+ "best_val_score": 0.78525359791508,
+ "torch": "2.11.0+cu128"
+}
