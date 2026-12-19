@@ -18,3 +18,16 @@ tensorboard/
 *.docx
 .env
 .claude/settings.local.json
+
+# docs, plans, notebooks and AI files stay private until we choose what goes public
+docs/
+plans/
+notebooks/
+*.plan.md
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.superpowers/
+*AI_NOTES*
+ai_notes/
