@@ -1,6 +1,0 @@
-run,method,seed,mode,beta,params,env_steps,train_minutes
-gnn_ppo_constrained_s97,gnn_ppo,97,constrained,0.0,30596,7200,0.4
-gnn_ppo_noctx_constrained_s97,gnn_ppo_noctx,97,constrained,0.0,22341,7200,0.4
-gnn_ppo_weighted_b1_s96,gnn_ppo,96,weighted,1.0,30596,6600,0.3
-gnn_sup_constrained_s97,gnn_sup,97,constrained,0.0,17284,0,0.9
-mlp_ppo_constrained_s97,mlp_ppo,97,constrained,0.0,22404,7200,0.2
