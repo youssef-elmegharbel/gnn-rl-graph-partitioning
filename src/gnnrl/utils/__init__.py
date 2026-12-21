@@ -1,1 +1,1 @@
-"""Placeholder; implementation pending the planning thread."""
+"""Seeding, config, JSON and timing helpers."""

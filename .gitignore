@@ -9,6 +9,8 @@ venv/
 data/raw/*
 data/processed/*
 checkpoints/*
+# trained models used by the notebook and the web interface (about 2 MB)
+!checkpoints/*_constrained_s[0-4].pt
 results/smoke*
 results/pilot*
 results/tune*
@@ -36,3 +38,18 @@ ai_notes/
 results/logs/
 results/run_all.log
 results/baselines.log
+
+
+# Docs and AI-assistant files stay local
+docs/
+*.docx
+*.pptx
+*.pdf
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+DISCUSSION_PREP.md
+.claude/
+.cursor/
+.agents/
+.superpowers/

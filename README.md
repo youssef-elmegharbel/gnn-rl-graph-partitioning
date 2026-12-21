@@ -2,11 +2,30 @@
 
 Sequential node assignment to k = 4 balanced parts, learned with masked PPO on top of a GraphSAGE
 encoder, compared against heuristics, an RL agent without a GNN, and a GNN trained without RL.
+
+**Start here: [`Project3_GNN_RL_Graph_Partitioning.ipynb`](Project3_GNN_RL_Graph_Partitioning.ipynb)**, the whole
+project in one notebook (method, code, results and figures).
+
+![Web interface: a graph partitioned by GNN+PPO](assets/web-partition.png)
+
 This is the **one-night "crunch" version** of the project: small graphs, short training runs, 5 seeds.
 All numbers in `results/` are produced by the scripts below; nothing is copied by hand.
 
-## Team
-- TODO: names / IDs
+## Notebook
+The notebook holds the same code as `src/` and `scripts/` in readable cells, with saved outputs. **Run All does not
+retrain**: results are read from `results/runs/`, and training only happens if you set `RETRAIN = True`. Its last
+figure runs the trained models on one test graph.
+
+## Web interface
+```powershell
+python web/app.py          # or double-click web/run.bat; opens http://127.0.0.1:8768
+```
+Partition a freshly generated graph with any method, compare methods side by side and browse the saved results.
+
+![Web interface: saved test results](assets/web-results.png)
+
+The trained models are included in `checkpoints/`, so a fresh clone runs every method live (needs `torch` and
+`torch-geometric`; without them only the classical methods run).
 
 ## What is implemented
 | Component | Where | Notes |
@@ -18,6 +37,7 @@ All numbers in `results/` are produced by the scripts below; nothing is copied b
 | Heuristics: random, greedy (LDG), BFS fill, spectral, spectral + repair, KL bisection | `src/gnnrl/baselines/classical.py` | |
 | GNN without RL (normalised-cut + balance loss, argmax rounding) | `GNNSup` in `policy.py` | reported raw and with a balance repair |
 | Entry points | `scripts/` | `prepare_data.py`, `train.py`, `run_all.py`, `run_baselines.py`, `plot_results.py` |
+| Notebook and web interface | `*.ipynb`, `web/` | the notebook is self-contained; the web interface imports `src/` |
 
 **Objectives.** Every table reports the three objectives separately: edge-cut ratio (cut edges / all edges),
 imbalance (max part size / mean part size − 1) and capacity-violation rate. Constrained mode (main comparison):
@@ -78,9 +98,10 @@ head matters a lot (ablation 0.498). The same ordering holds on unseen sizes n =
 monotone cut-vs-imbalance trade-off (3 seeds). The GNN-vs-MLP comparison is a tie in this version.
 
 ## Reproducibility
-Seeds are fixed per run; checkpoints are saved to `checkpoints/` (git-ignored); per-graph raw results are in
-`results/runs/*/eval.csv`.
+Seeds are fixed per run; checkpoints are saved to `checkpoints/`. The constrained-mode models (4 methods, 5 seeds,
+about 2 MB) are committed; other checkpoints are git-ignored. Per-graph raw results are in `results/runs/*/eval.csv`. Graph splits are regenerated from the seeds, but a
+different library version (NetworkX in particular) can produce different graphs from the ones behind the saved results.
 
 ## Attribution
 - Reused libraries: PyTorch, PyTorch Geometric (`DenseSAGEConv`), NetworkX, SciPy, scikit-learn, pandas, matplotlib.
-- AI assistance: the code, experiment design and this README were written with Claude (Anthropic) under the team's direction.
+- AI assistance: the code, experiment design, notebook, web interface and this README were written with Claude (Anthropic) under the team's direction.
